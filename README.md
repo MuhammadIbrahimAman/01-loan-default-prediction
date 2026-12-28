@@ -430,6 +430,7 @@ The repository is organized as follows:
 - `presentation/` - Final project presentation.
 - `README.md` - Project documentation.
 - `requirements.txt` - Provide necessary Python libraries to download.
+-  `Finance PA' - It provides the overview of the project, instructioms and steps to complete it
 
 ## Project Files
 
@@ -454,12 +455,14 @@ Contains the complete Python implementation, including:
 Summarizes the project objectives, methodology, model evaluation,
 key findings, and conclusions.
 
-### Dataset Availability
+### 3. Dataset
+[View dataset](data/loan.csv)
 
-The dataset was provided by Xaltius Academy for educational purposes.
+It has the entire dataset required for training and deploying the model.
 
-It is currently excluded from this repository while public
-redistribution permission is being confirmed.
+[View data dictionary](data/Data_Dictionary.pdf)
+
+It contains information about all the records in the dataset
 
 ## Acknowledgments
 
