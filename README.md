@@ -437,19 +437,26 @@ libraries:
 - Seaborn
 - scikit-learn
 
+### Dataset Access
+
+The dataset was provided by Xaltius Academy for
+educational purposes.
+
+It is not publicly distributed with this repository
+while redistribution permission is being confirmed.
+
+To execute the notebook, an authorized copy of the
+dataset is required. The dataset path must also be
+updated to match the user's local environment.
+
 ### Running the Project
 
 1. Download or clone this repository.
-2. Open the notebook in Jupyter Notebook or JupyterLab.
-3. Obtain the original loan dataset.
-4. Update the dataset path in the notebook.
-5. Install the required Python libraries.
+2. Install the required dependencies using "pip install -r requirements.txt"
+3. Open the notebook in Jupyter Notebook or JupyterLab.
+4. Obtain the original loan dataset.
+5. Update the dataset path in the notebook.
 6. Execute the notebook cells sequentially.
-
-**Note:** The notebook currently references a local
-dataset path. The dataset must be made available and
-the path updated before the notebook can run successfully.
-
 
 ## Project Structure
 
