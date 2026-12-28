@@ -141,9 +141,67 @@ Particular attention was given to:
 
 - Overall classification performance.
 - The ability to identify actual default cases.
-- Differences between accuracy, precision, and recall.
-- Limitations of the models.
-- Potential improvements to predictive performance.
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+
+## Model Results and Performance Comparison
+
+Two machine learning classification models were evaluated:
+Logistic Regression and Random Forest Classifier.
+
+The models were compared using five classification metrics
+to assess their predictive performance.
+
+### Performance Metrics
+
+| Evaluation Metric | Logistic Regression | Random Forest |
+|-------------------|--------------------:|--------------:|
+| Accuracy          | 51.50%              | 77.00%        |
+| Precision         | 18.82%              | 5.88%         |
+| Recall            | 43.00%              | 1.00%         |
+| F1 Score          | 26.18%              | 1.71%         |
+| ROC-AUC           | 0.4986              | 0.4634        |
+
+### Key Observations
+
+**1. Accuracy Comparison**
+
+Random Forest achieved a higher accuracy of **77%** compared
+to Logistic Regression's **51.50%**.
+
+However, higher accuracy did not necessarily indicate
+better performance in identifying loan defaults.
+
+**2. Precision and Recall**
+
+Logistic Regression achieved better precision and recall
+than Random Forest.
+
+- Logistic Regression Recall: 43%
+- Random Forest Recall: 1%
+
+This indicates that Logistic Regression identified a
+greater proportion of actual default cases.
+
+**3. F1 Score**
+
+Logistic Regression achieved an F1 Score of **26.18%**,
+compared to **1.71%** for Random Forest.
+
+This suggests that Logistic Regression provided a
+better balance between precision and recall.
+
+**4. ROC-AUC Performance**
+
+Both models achieved ROC-AUC scores below 0.50.
+
+This indicates poor discrimination between default
+and non-default cases under the reported evaluation.
+
+### Overall Model Comparison
+
+Although Random Forest achieved higher overall accuracy,
+Logistic Regression demonstrated better performance
+in identifying loan default cases.
+
+However, neither model demonstrated sufficiently strong
+predictive performance to support reliable credit risk
+decisions without further improvement and validation.
