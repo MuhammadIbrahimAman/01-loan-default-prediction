@@ -430,7 +430,7 @@ The repository is organized as follows:
 - `presentation/` - Final project presentation.
 - `README.md` - Project documentation.
 - `requirements.txt` - Provide necessary Python libraries to download.
--  `Finance PA' - It provides the overview of the project, instructioms and steps to complete it
+-  `P1 Finance PA.pdf` - It provides the overview of the project, instructioms and steps to complete it
 
 ## Project Files
 
@@ -462,7 +462,7 @@ It has the entire dataset required for training and deploying the model.
 
 [View data dictionary](data/Data_Dictionary.pdf)
 
-It contains information about all the records in the dataset
+It contains information about all the columns present in the dataset.
 
 ## Acknowledgments
 
