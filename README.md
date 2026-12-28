@@ -313,47 +313,6 @@ Therefore, the selected model should be considered
 an experimental baseline rather than a production-ready
 credit risk prediction system.
 
-## Key Findings
-
-The evaluation of Logistic Regression and Random Forest
-revealed several important observations.
-
-### 1. Higher Accuracy Does Not Guarantee Better Classification
-
-Random Forest achieved an accuracy of 77%, compared to
-51.5% for Logistic Regression.
-
-However, Random Forest demonstrated significantly lower
-recall and F1 scores.
-
-This highlights the importance of evaluating classification
-models using multiple performance metrics rather than
-relying exclusively on accuracy.
-
-### 2. Logistic Regression Performed Better at Detecting Defaults
-
-Logistic Regression achieved:
-
-- Precision: 18.82%
-- Recall: 43.00%
-- F1 Score: 26.18%
-
-Although its overall accuracy was lower, Logistic Regression
-identified a greater proportion of actual loan defaults.
-
-### 3. Both Models Demonstrated Limited Predictive Performance
-
-The ROC-AUC scores were:
-
-- Logistic Regression: 0.4986
-- Random Forest: 0.4634
-
-These results indicate that neither model demonstrated
-strong discriminatory performance on the reported evaluation.
-
-Further improvements would be necessary before considering
-either model for practical credit risk assessment.
-
 ## Project Limitations
 
 Several limitations were identified from the model
