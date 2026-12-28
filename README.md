@@ -1,4 +1,5 @@
 # Loan Default Prediction Using Machine Learning
+This is the first Xaltius project based on Python
 
 ## Project Overview
 
