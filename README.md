@@ -38,6 +38,9 @@ information can be used to predict loan default outcomes.
 - Pandas
 - NumPy
 - Matplotlib
+- Seaborn
+- scikit-learn
+- Jupyter Notebook
 
 ## Methodology
 
@@ -467,7 +470,7 @@ The repository is organized as follows:
 - `data/` - Dataset or instructions for accessing the data.
 - `presentation/` - Final project presentation.
 - `README.md` - Project documentation.
-- 'requirements.txt' - Provide necessary Python libraries to download.
+- `requirements.txt` - Provide necessary Python libraries to download.
 
 ## Project Files
 
@@ -498,7 +501,6 @@ The dataset was provided by Xaltius Academy for educational purposes.
 
 It is currently excluded from this repository while public
 redistribution permission is being confirmed.
-.
 
 ## Acknowledgments
 
