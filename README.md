@@ -1,4 +1,3 @@
-# 01-loan-default-prediction
 # Loan Default Prediction Using Machine Learning
 
 ## Project Overview
@@ -47,38 +46,65 @@ and performance evaluation.
 
 ### 1. Data Understanding
 
-The first stage involved examining the loan dataset to understand
-its structure, features, and target variable.
+The project used a loan dataset containing:
 
-The dataset included financial and demographic information such as:
+- 5,000 records
+- 17 original columns
+- Financial, demographic, and loan-related features
 
-- Loan Amount
-- Interest Rate
-- Loan Term
-- Income Level
-- Credit Score
-- Loan Type
-- Employment Type
-- Education Level
-- Marital Status
-- Loan Default Status
-
-The target variable was Loan Default Status, representing whether
+The target variable was **default_status**, indicating whether
 a borrower defaulted on their loan.
+
+Key features included:
+
+- Loan amount
+- Interest rate
+- Loan term
+- Income level
+- Credit score
+- Loan type
+- Employment type
+- Gender
+- Marital status
+- Education level
+- Loan application and repayment dates
+
+Initial inspection confirmed that all 17 columns contained
+5,000 non-null values.
+
+The dataset contained approximately 19.98% default cases,
+indicating an imbalanced classification problem.
 
 ### 2. Data Cleaning and Preprocessing
 
-Data preprocessing was performed to prepare the dataset for
-machine learning.
+The dataset was prepared for machine learning through
+the following steps:
 
-The workflow included:
+- Inspected data types, missing values, and dataset structure.
+- Removed identifier columns such as `customer_id` and `loan_id`.
+- Converted date columns into appropriate datetime formats.
+- Created additional features from loan-related dates.
+- Encoded categorical variables into numerical representations.
+- Converted the binary target variable into integer format.
 
-- Inspecting missing values and duplicate records.
-- Checking and correcting data types.
-- Encoding categorical variables into numerical representations.
-- Creating additional features from date-related information.
-- Preparing numerical features for model training.
+Feature engineering included:
 
+- approval_days
+- disbursement_days
+- totalpayment_days
+- application_month
+- application_year
+
+The income_level feature was ordinally encoded:
+
+- Low = 1
+- Medium = 2
+- High = 3
+
+Other categorical features were encoded using one-hot encoding.
+
+The prepared dataset contained 21 predictor features
+used for model development.
 ### 3. Exploratory Data Analysis (EDA)
 
 Exploratory Data Analysis was used to understand the distribution
@@ -103,20 +129,46 @@ information and affect model interpretation.
 
 ### 5. Machine Learning Model Development
 
-Two supervised classification algorithms were used:
+Two supervised machine learning models were developed
+to predict loan default.
 
-**Logistic Regression**
+#### Logistic Regression
 
-A statistical classification model used to estimate the
-probability of loan default.
+Logistic Regression was implemented using a pipeline
+containing:
 
-**Random Forest Classifier**
+- StandardScaler
+- LogisticRegression
 
-An ensemble learning algorithm that combines multiple decision
-trees to generate classification predictions.
+Model configuration included:
 
-Both models were evaluated to compare their ability to identify
-loan default cases.
+- max_iter=1000
+- solver='lbfgs'
+- class_weight='balanced'
+- random_state=42
+
+#### Random Forest Classifier
+
+Random Forest was configured using:
+
+- n_estimators=200
+- class_weight='balanced_subsample'
+- random_state=42
+- n_jobs=-1
+
+A classification threshold of **0.30** was evaluated
+for the Random Forest model.
+
+#### Train-Test Split
+
+The dataset was divided using stratified sampling:
+
+- Training data: 80% (4,000 records)
+- Testing data: 20% (1,000 records)
+- Random state: 42
+
+Stratification preserved the target class proportions
+across the training and testing datasets.
 
 ### 6. Model Performance Evaluation
 
@@ -196,6 +248,27 @@ Both models achieved ROC-AUC scores below 0.50.
 This indicates poor discrimination between default
 and non-default cases under the reported evaluation.
 
+### Feature Importance Analysis
+
+Random Forest feature importance was examined to
+understand which variables contributed most strongly
+to the model's predictions.
+
+The highest-ranked features included:
+
+| Feature | Importance |
+|---------|-----------:|
+| Loan Amount | 0.1138 |
+| Interest Rate | 0.1136 |
+| Credit Score | 0.1127 |
+| Total Payment Days | 0.1034 |
+
+These values represent the relative importance assigned
+by the Random Forest model.
+
+Feature importance does not establish causal relationships
+between these variables and loan defaults.
+
 ### Overall Model Comparison
 
 Although Random Forest achieved higher overall accuracy,
@@ -205,6 +278,36 @@ in identifying loan default cases.
 However, neither model demonstrated sufficiently strong
 predictive performance to support reliable credit risk
 decisions without further improvement and validation.
+
+### Final Model Selection
+
+**Logistic Regression** was selected as the preferred model
+based on the evaluation results.
+
+Although Random Forest achieved higher overall accuracy,
+its recall for loan default cases was extremely low.
+
+Logistic Regression achieved:
+
+- Recall: 43%
+- F1 Score: 26.18%
+- ROC-AUC: 0.4986
+
+Random Forest achieved:
+
+- Recall: 1%
+- F1 Score: 1.71%
+- ROC-AUC: 0.4634
+
+Logistic Regression was preferred because it identified
+a greater proportion of actual loan defaults.
+
+However, the ROC-AUC results indicate that neither model
+demonstrated strong predictive discrimination.
+
+Therefore, the selected model should be considered
+an experimental baseline rather than a production-ready
+credit risk prediction system.
 
 ## Key Findings
 
@@ -319,7 +422,33 @@ Compare the existing models against other classification
 approaches, such as gradient boosting.
 
 These are proposed future improvements which could improve the predictions generated by the models in the project overall.
+## Reproducibility
 
+The original Jupyter Notebook is available in:
+
+`notebooks/Finance project.ipynb`
+
+The project was developed using Python and the following
+libraries:
+
+- pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- scikit-learn
+
+### Running the Project
+
+1. Download or clone this repository.
+2. Open the notebook in Jupyter Notebook or JupyterLab.
+3. Obtain the original loan dataset.
+4. Update the dataset path in the notebook.
+5. Install the required Python libraries.
+6. Execute the notebook cells sequentially.
+
+**Note:** The notebook currently references a local
+dataset path. The dataset must be made available and
+the path updated before the notebook can run successfully.
 
 
 ## Project Structure
@@ -335,24 +464,7 @@ The repository is organized as follows:
 The original project files will be added to their
 respective directories.
 
-## Reproducibility
-
-The project was developed using Python and Jupyter Notebook.
-
-The main libraries used include:
-
-- pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- scikit-learn
-
-To reproduce the analysis, the original notebook and
-an appropriately licensed dataset are required.
-
-The final notebook should be executed sequentially,
-following its documented data preparation, modeling,
-and evaluation steps.
+.
 
 ## Acknowledgments
 
