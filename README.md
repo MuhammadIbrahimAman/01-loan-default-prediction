@@ -465,13 +465,39 @@ The repository is organized as follows:
 
 - `notebooks/` - Jupyter Notebook containing the machine learning workflow.
 - `data/` - Dataset or instructions for accessing the data.
-- `images/` - Exploratory analysis and model evaluation visualizations.
 - `presentation/` - Final project presentation.
 - `README.md` - Project documentation.
+- 'requirements.txt' - Provide necessary Python libraries to download.
 
-The original project files will be added to their
-respective directories.
+## Project Files
 
+The original project files are available below:
+
+### 1. Jupyter Notebook
+
+[View Jupyter Notebook](notebooks/Finance%20project.ipynb)
+
+Contains the complete Python implementation, including:
+
+- Data preprocessing and feature engineering
+- Exploratory Data Analysis (EDA)
+- Logistic Regression and Random Forest models
+- Model evaluation and comparison
+- Visualizations and saved execution results
+
+### 2. Project Presentation
+
+[View PowerPoint Presentation](presentation/Financial%20project%20presentation.pptx)
+
+Summarizes the project objectives, methodology, model evaluation,
+key findings, and conclusions.
+
+### Dataset Availability
+
+The dataset was provided by Xaltius Academy for educational purposes.
+
+It is currently excluded from this repository while public
+redistribution permission is being confirmed.
 .
 
 ## Acknowledgments
